@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Боевой интерфейс и тактика",
+    "type": "checkbox",
+    "mods": [
+      {
+        "id": "sixth_sense_duration",
+        "name": "Точная продолжительность шестого чувства",
+        "filename": "gravity.sixth_sense_by_mode.2.4.2.1.1.0.3.wotmod",
+        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/gravity.sixth_sense_by_mode.2.4.2.1.1.0.3.wotmod",
+        "sizeMb": 0.1,
+        "author": "Gravity_Assist",
+        "desc": "Меняет длительность работы лампы «Шестое чувство» под режим боя (7 сек в случайных боях, 1 сек в Натиске).",
+        "img": "https://placehold.co/600x340/0a101e/00f0ff?text=Sixth+Sense+Duration",
+        "checked": true
+      },
+      {
+        "id": "yaya_minimaps",
+        "name": "Тактические миникарты (YaYa)",
+        "filename": "YaYa_tactical_minimaps2421.zip",
+        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/YaYa_tactical_minimaps2421.zip",
+        "sizeMb": 43.8,
+        "author": "YaYa",
+        "desc": "Тактические миникарты с отмеченными ключевыми позициями, прострелами и разъездами для карт WoT.",
+        "img": "https://placehold.co/600x340/0a101e/a855f7?text=Tactical+Minimaps",
+        "checked": true
+      }
+    ]
+  }
+]
