@@ -1,0 +1,38 @@
+name: Auto-Update WoT Mods
+
+on:
+  schedule:
+    # Запускается автоматически каждый день в 04:00 по UTC (06:00 по Киеву зимой / 07:00 летом)
+    - cron: "0 4 * * *"
+  # Позволяет запускать обновление вручную кнопкой "Run workflow" на сайте GitHub
+  workflow_dispatch:
+
+# Даём роботу право изменять файлы репозитория и загружать файлы в Releases
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run mod updater
+        env:
+          # Токен выдаётся GitHub автоматически, вручную создавать ключи не нужно
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/update_mods.py
+
+      - name: Commit updated catalog.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          git diff --staged --quiet || git commit -m "chore: update mods catalog"
+          git push
