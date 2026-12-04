@@ -1,0 +1,477 @@
+{
+  "release_tag": "v2.4.2.1",
+  "mods": [
+    {
+      "id": "openwg_common",
+      "name": "OpenWG Common (Базовая библиотека)",
+      "category": "Библиотеки и ядро",
+      "author": "OpenWG",
+      "source": "github",
+      "repo": "openwg/wot.common",
+      "asset_pattern": "net\\.openwg\\.common_.*\\.wotmod$",
+      "checked": true
+    },
+    {
+      "id": "openwg_gameface",
+      "name": "OpenWG Gameface",
+      "category": "Библиотеки и ядро",
+      "author": "OpenWG",
+      "source": "github",
+      "repo": "openwg/wot.gameface",
+      "asset_pattern": "net\\.openwg\\.gameface_.*\\.wotmod$",
+      "checked": true
+    },
+    {
+      "id": "openwg_fix_results_cache",
+      "name": "Fix: Battle Results Cache",
+      "category": "Библиотеки и ядро",
+      "author": "OpenWG",
+      "source": "github",
+      "repo": "openwg/wot.fix.battleresultscache",
+      "asset_pattern": "net\\.openwg\\.fix\\.battleresultscache_.*\\.wotmod$",
+      "checked": true
+    },
+    {
+      "id": "openwg_fix_results_replays",
+      "name": "Fix: Battle Results Replays",
+      "category": "Библиотеки и ядро",
+      "author": "OpenWG",
+      "source": "github",
+      "repo": "openwg/wot.fix.battleresultsreplays",
+      "asset_pattern": "net\\.openwg\\.fix\\.battleresultsreplays_.*\\.wotmod$",
+      "checked": true
+    },
+    {
+      "id": "poliroid_battlehits",
+      "name": "Battle Hits (История попаданий)",
+      "category": "Боевые моды",
+      "author": "Poliroid",
+      "source": "github",
+      "repo": "poliroid/mods_battlehits",
+      "asset_pattern": "me\\.poliroid\\.battlehits_.*\\.wotmod$",
+      "checked": true
+    },
+    {
+      "id": "poliroid_replaysmanager",
+      "name": "Replays Manager (Менеджер реплеев)",
+      "category": "Гаражные моды",
+      "author": "Poliroid",
+      "source": "github",
+      "repo": "poliroid/mods_replaysmanager",
+      "asset_pattern": "me\\.poliroid\\.replaysmanager_.*\\.wotmod$",
+      "checked": false
+    },
+    {
+      "id": "poliroid_tomatogg",
+      "name": "Tomato.gg Статистика",
+      "category": "Гаражные моды",
+      "author": "Poliroid",
+      "source": "github",
+      "repo": "poliroid/mods_tomatogg",
+      "asset_pattern": "me\\.poliroid\\.tomatogg_.*\\.wotmod$",
+      "checked": false
+    },
+    {
+      "id": "poliroid_pmod",
+      "name": "PMOD (Камера, зум, статистика)",
+      "category": "Боевые моды",
+      "author": "Poliroid",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": true
+    },
+    {
+      "id": "kurzdor_outliningcolors",
+      "name": "Цвет контура танков (Outlining Colors)",
+      "category": "Боевые моды",
+      "author": "Kurzdor",
+      "source": "github",
+      "repo": "Kurzdor/wotmods-public",
+      "asset_pattern": "me\\.kurzdor\\.outliningcolors_.*\\.wotmod$",
+      "checked": true
+    },
+    {
+      "id": "kurzdor_advancedconsumables",
+      "name": "Расширенная панель снаряжения",
+      "category": "Боевые моды",
+      "author": "Kurzdor",
+      "source": "github",
+      "repo": "Kurzdor/wotmods-public",
+      "asset_pattern": "me\\.kurzdor\\.advancedconsumablespanel_.*\\.wotmod$",
+      "checked": false
+    },
+    {
+      "id": "kurzdor_advancedefficiency",
+      "name": "Расширенная личная эффективность",
+      "category": "Боевые моды",
+      "author": "Kurzdor",
+      "source": "github",
+      "repo": "Kurzdor/wotmods-public",
+      "asset_pattern": "me\\.kurzdor\\.advancedpersonalefficiency_.*\\.wotmod$",
+      "checked": false
+    },
+    {
+      "id": "kurzdor_battleequipment",
+      "name": "Оборудование в бою",
+      "category": "Боевые моды",
+      "author": "Kurzdor",
+      "source": "github",
+      "repo": "Kurzdor/wotmods-public",
+      "asset_pattern": "me\\.kurzdor\\.battleequipment_.*\\.wotmod$",
+      "checked": false
+    },
+    {
+      "id": "kurzdor_elitelevelsremover",
+      "name": "Скрыть элитные уровни",
+      "category": "Гаражные моды",
+      "author": "Kurzdor",
+      "source": "github",
+      "repo": "Kurzdor/wotmods-public",
+      "asset_pattern": "me\\.kurzdor\\.elitelevelsremover_.*\\.wotmod$",
+      "checked": false
+    },
+    {
+      "id": "kurzdor_permanentlydestroyed",
+      "name": "Отображение уничтоженной техники",
+      "category": "Боевые моды",
+      "author": "Kurzdor",
+      "source": "github",
+      "repo": "Kurzdor/wotmods-public",
+      "asset_pattern": "me\\.kurzdor\\.permanentlydestroyed_.*\\.wotmod$",
+      "checked": false
+    },
+    {
+      "id": "gravity_sixth_sense_by_mode",
+      "name": "Продолжительность шестого чувства по режимам",
+      "category": "Шестое чувство",
+      "author": "Gravity_Assist",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": true
+    },
+    {
+      "id": "gravity_camo_selector",
+      "name": "Camo Selector (Выбор камуфляжа)",
+      "category": "Гаражные моды",
+      "author": "Gravity_Assist",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "gravity_unanonymizer",
+      "name": "Battle Result Unanonymizer",
+      "category": "Гаражные моды",
+      "author": "Gravity_Assist",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "gravity_battle_timeline_results",
+      "name": "Battle Timeline Results",
+      "category": "Гаражные моды",
+      "author": "Gravity_Assist",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "gravity_better_vehicle_preview",
+      "name": "Better Vehicle Preview",
+      "category": "Гаражные моды",
+      "author": "Gravity_Assist",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "gravity_crew_book_auto_claim",
+      "name": "Crew Book Auto Claim",
+      "category": "Гаражные моды",
+      "author": "Gravity_Assist",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "gravity_elite_circuit_autoclaim",
+      "name": "Elite Circuit Auto Claim",
+      "category": "Гаражные моды",
+      "author": "Gravity_Assist",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "gravity_exterior_studio",
+      "name": "Exterior Studio",
+      "category": "Гаражные моды",
+      "author": "Gravity_Assist",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "gravity_holiday_ops_helper",
+      "name": "Holiday Ops Helper (Новогоднее наступление)",
+      "category": "Гаражные моды",
+      "author": "Gravity_Assist",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "gravity_onslaught_rating_overlay",
+      "name": "Onslaught Rating Overlay (Натиск)",
+      "category": "Гаражные моды",
+      "author": "Gravity_Assist",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "gravity_personal_record_customisation",
+      "name": "Personal Record Customisation",
+      "category": "Гаражные моды",
+      "author": "Gravity_Assist",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "gravity_platoon_window",
+      "name": "Platoon Window Opener",
+      "category": "Гаражные моды",
+      "author": "Gravity_Assist",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "gravity_skirmish_tank_sync",
+      "name": "Skirmish Tank Sync",
+      "category": "Гаражные моды",
+      "author": "Gravity_Assist",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "gravity_vehicle_stat_inspector",
+      "name": "Vehicle Stat Inspector",
+      "category": "Гаражные моды",
+      "author": "Gravity_Assist",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "gravity_effect_control",
+      "name": "Effect Control (Управление эффектами)",
+      "category": "Производительность",
+      "author": "Gravity_Assist",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "scheduled_personal_reserves",
+      "name": "Scheduled Personal Reserves (Авторезервы)",
+      "category": "Гаражные моды",
+      "author": "Gravity_Assist",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "inq_calculator",
+      "name": "Armor Penetration Calculator (Калькулятор пробития)",
+      "category": "К прицелу",
+      "author": "Kurzdor / iNq",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "inq_custom_hpbar",
+      "name": "Custom HP Bar (Полоса ХП команд)",
+      "category": "ХП игроков",
+      "author": "iNq",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "inq_finalshot",
+      "name": "Decisive Shot (Решающий выстрел)",
+      "category": "Боевые моды",
+      "author": "iNq",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "inq_weather",
+      "name": "Environments / Weather (Погода в бою)",
+      "category": "Погода",
+      "author": "iNq",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "inq_x5",
+      "name": "x5 XP Multiplier Counter",
+      "category": "Гаражные моды",
+      "author": "iNq",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "inq_under_masters",
+      "name": "Masters (Знаки классности)",
+      "category": "Гаражные моды",
+      "author": "iNq / Under_Pressure",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "under_pressure_watch",
+      "name": "Watch Time (Часы в бою и ангаре)",
+      "category": "Боевые моды",
+      "author": "Under_Pressure",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "under_pressure_calculationelo",
+      "name": "Calculation Elo",
+      "category": "Гаражные моды",
+      "author": "Under_Pressure",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "under_pressure_maingun",
+      "name": "High Caliber / Main Gun Tracker",
+      "category": "Боевые моды",
+      "author": "Under_Pressure",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "oldskool_invite_blocker",
+      "name": "Invite Blocker (Блокировка спама приглашений)",
+      "category": "Гаражные моды",
+      "author": "OldSkool",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "oldskool_modscore",
+      "name": "OldSkool ModsCore",
+      "category": "Библиотеки и ядро",
+      "author": "OldSkool",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "pruszko_achievement_notification",
+      "name": "Achievement Notification",
+      "category": "Гаражные моды",
+      "author": "Pruszko",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "pruszko_distance_marker",
+      "name": "Distance Marker (Маркер дистанции)",
+      "category": "Боевые моды",
+      "author": "Pruszko",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "pruszko_dispersion_reticle",
+      "name": "Dispersion Reticle",
+      "category": "К прицелу",
+      "author": "Pruszko",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "pruszko_responsive_reticle",
+      "name": "Responsive Reticle",
+      "category": "К прицелу",
+      "author": "Pruszko",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "champi_artyreadywarning",
+      "name": "Arty Ready Warning",
+      "category": "Боевые моды",
+      "author": "CHAMPi",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "champi_artyimpactradius",
+      "name": "Arty Splash / Impact Radius",
+      "category": "Боевые моды",
+      "author": "CHAMPi",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "champi_steelhunterhelper",
+      "name": "Steel Hunter Helper (Стальной охотник)",
+      "category": "Боевые моды",
+      "author": "CHAMPi",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "aslain_balcalcmod",
+      "name": "BalCalcMod (Калькулятор бронепробития)",
+      "category": "К прицелу",
+      "author": "Aslain",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "aslain_depotcleaner",
+      "name": "Depot Cleaner (Очистка склада)",
+      "category": "Гаражные моды",
+      "author": "Aslain",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    },
+    {
+      "id": "aslain_customuiscale",
+      "name": "Custom UI Scale",
+      "category": "Гаражные моды",
+      "author": "Aslain",
+      "source": "wgmods",
+      "wgmods_id": 0,
+      "checked": false
+    }
+  ]
+}
