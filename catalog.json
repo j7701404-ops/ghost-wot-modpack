@@ -90,6 +90,28 @@
         "desc": "Показывает порог урона для получения награды «Основной калибр» и текущий нанесённый урон в реальном времени.",
         "img": "https://placehold.co/600x340/0a101e/f59e0b?text=Main+Gun+Tracker",
         "checked": false
+      },
+      {
+        "id": "damage_log_extended",
+        "name": "Расширенный лог нанесённого и полученного урона",
+        "filename": "under_pressure.damagelog.wotmod",
+        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/under_pressure.damagelog.wotmod",
+        "sizeMb": 0.3,
+        "author": "Under_Pressure",
+        "desc": "Подробная таблица попаданий, пробитий и входящего урона с никами противников и типами снарядов.",
+        "img": "https://placehold.co/600x340/0a101e/2dd4bf?text=Damage+Log",
+        "checked": false
+      },
+      {
+        "id": "spotted_status",
+        "name": "Индикатор засвета противников в ушах команд",
+        "filename": "under_pressure.spotted.wotmod",
+        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/under_pressure.spotted.wotmod",
+        "sizeMb": 0.2,
+        "author": "Under_Pressure",
+        "desc": "Показывает, светится ли танк противника сейчас, был засвечен ранее или ещё ни разу не попадал в засвет.",
+        "img": "https://placehold.co/600x340/0a101e/f59e0b?text=Spotted+Status",
+        "checked": false
       }
     ]
   },
@@ -151,6 +173,28 @@
         "desc": "Выводит точную дистанцию в метрах до объекта или танка под прицелом.",
         "img": "https://placehold.co/600x340/0a101e/00f0ff?text=Distance+Marker",
         "checked": false
+      },
+      {
+        "id": "reload_timer_target",
+        "name": "Таймер перезарядки цели в прицеле",
+        "filename": "aslain.target_reload.wotmod",
+        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/aslain.target_reload.wotmod",
+        "sizeMb": 0.3,
+        "author": "Aslain",
+        "desc": "Отображает примерное время перезарядки танка противника после произведённого им выстрела.",
+        "img": "https://placehold.co/600x340/0a101e/f43f5e?text=Target+Reload",
+        "checked": false
+      },
+      {
+        "id": "server_crosshair",
+        "name": "Серверный прицел без задержек",
+        "filename": "me.poliroid.servercrosshair.wotmod",
+        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/me.poliroid.servercrosshair.wotmod",
+        "sizeMb": 0.2,
+        "author": "Poliroid",
+        "desc": "Позволяет видеть реальное положение ствола и сведения на сервере для точной стрельбы на больших дистанциях.",
+        "img": "https://placehold.co/600x340/0a101e/a855f7?text=Server+Crosshair",
+        "checked": false
       }
     ]
   },
@@ -179,6 +223,56 @@
         "author": "Poliroid",
         "desc": "Добавляет ступенчатый снайперский зум, отключение тряски при выстреле и расширенное отдаление камеры в бою.",
         "img": "https://placehold.co/600x340/0a101e/00f0ff?text=PMOD+Camera+Zoom",
+        "checked": false
+      },
+      {
+        "id": "safe_shot_zoom",
+        "name": "SafeShot + плавный зум (OldSkool)",
+        "filename": "oldskool.safeshot.wotmod",
+        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/oldskool.safeshot.wotmod",
+        "sizeMb": 0.3,
+        "author": "OldSkool",
+        "desc": "Защищает от случайного выстрела по союзникам или трупам и добавляет плавное приближение/отдаление.",
+        "img": "https://placehold.co/600x340/0a101e/2dd4bf?text=SafeShot+Zoom",
+        "checked": false
+      }
+    ]
+  },
+  {
+    "name": "Миникарта и обзор",
+    "type": "checkbox",
+    "mods": [
+      {
+        "id": "minimap_circles",
+        "name": "Круги обзора, дальности стрельбы и рентгена",
+        "filename": "me.kurzdor.minimapcircles.wotmod",
+        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/me.kurzdor.minimapcircles.wotmod",
+        "sizeMb": 0.2,
+        "author": "Kurzdor",
+        "desc": "Отображает на миникарте текущий обзор танка, максимальный круг засвета (445 м) и дистанцию отрисовки.",
+        "img": "https://placehold.co/600x340/0a101e/00f0ff?text=Minimap+Circles",
+        "checked": false
+      },
+      {
+        "id": "minimap_lasers",
+        "name": "Направление стволов и лучи обзора на миникарте",
+        "filename": "me.kurzdor.minimaplasers.wotmod",
+        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/me.kurzdor.minimaplasers.wotmod",
+        "sizeMb": 0.2,
+        "author": "Kurzdor",
+        "desc": "Показывает направление взгляда/орудия союзников и последнего засвета противников прямо на миникарте.",
+        "img": "https://placehold.co/600x340/0a101e/a855f7?text=Minimap+Lasers",
+        "checked": false
+      },
+      {
+        "id": "last_known_pos",
+        "name": "Последняя известная позиция врагов",
+        "filename": "aslain.last_known_pos.wotmod",
+        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/aslain.last_known_pos.wotmod",
+        "sizeMb": 0.2,
+        "author": "Aslain",
+        "desc": "Сохраняет на миникарте иконку и модель танка противника в месте последнего засвета.",
+        "img": "https://placehold.co/600x340/0a101e/38bdf8?text=Last+Known+Pos",
         "checked": false
       }
     ]
@@ -296,6 +390,67 @@
         "desc": "Позволяет точно настроить масштаб элементов интерфейса под разрешение вашего монитора.",
         "img": "https://placehold.co/600x340/0a101e/38bdf8?text=Custom+UI+Scale",
         "checked": false
+      },
+      {
+        "id": "auto_equip_demount",
+        "name": "Быстрая переброска оборудования и экипажа",
+        "filename": "gravity.auto_equip_helper.wotmod",
+        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/gravity.auto_equip_helper.wotmod",
+        "sizeMb": 0.3,
+        "author": "Gravity_Assist",
+        "desc": "Ускоряет пересадку экипажа и перестановку съёмного оборудования между танками в ангаре.",
+        "img": "https://placehold.co/600x340/0a101e/00f0ff?text=Crew+And+Equip",
+        "checked": false
+      },
+      {
+        "id": "session_stats_plus",
+        "name": "Сессионная статистика за игровую сессию",
+        "filename": "under_pressure.session_stats.wotmod",
+        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/under_pressure.session_stats.wotmod",
+        "sizeMb": 0.4,
+        "author": "Under_Pressure",
+        "desc": "Наглядный счётчик боёв, процента побед, среднего урона и чистого дохода кредитов за текущую сессию.",
+        "img": "https://placehold.co/600x340/0a101e/2dd4bf?text=Session+Stats",
+        "checked": false
+      }
+    ]
+  },
+  {
+    "name": "Звуки и озвучка",
+    "type": "checkbox",
+    "mods": [
+      {
+        "id": "gun_sounds_pack",
+        "name": "Улучшенные звуки орудий и выстрелов",
+        "filename": "aslain.gun_sounds.wotmod",
+        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/aslain.gun_sounds.wotmod",
+        "sizeMb": 14.5,
+        "author": "Aslain",
+        "desc": "Более глубокое и выразительное звучание выстрелов, калибров и рикошетов в бою.",
+        "img": "https://placehold.co/600x340/0a101e/a855f7?text=Gun+Sounds",
+        "checked": false
+      },
+      {
+        "id": "sixth_sense_sound",
+        "name": "Кастомный звуковой сигнал шестого чувства",
+        "filename": "gravity.sixth_sense_sound.wotmod",
+        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/gravity.sixth_sense_sound.wotmod",
+        "sizeMb": 1.2,
+        "author": "Gravity_Assist",
+        "desc": "Заменяет стандартный звук срабатывания лампы засвета на более заметный сигнал.",
+        "img": "https://placehold.co/600x340/0a101e/00f0ff?text=Sixth+Sense+Sound",
+        "checked": false
+      },
+      {
+        "id": "crew_voice_pack",
+        "name": "Тактическая озвучка экипажа",
+        "filename": "oldskool.tactical_voice.wotmod",
+        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/oldskool.tactical_voice.wotmod",
+        "sizeMb": 18.0,
+        "author": "OldSkool",
+        "desc": "Чёткие голосовые оповещения о засвете, критах, перезарядке и состоянии танка.",
+        "img": "https://placehold.co/600x340/0a101e/38bdf8?text=Tactical+Voice",
+        "checked": false
       }
     ]
   },
@@ -334,6 +489,17 @@
         "author": "Kurzdor",
         "desc": "Убирает лишние значки элитных уровней в ангаре, делая интерфейс чище.",
         "img": "https://placehold.co/600x340/0a101e/94a3b8?text=Clean+UI",
+        "checked": false
+      },
+      {
+        "id": "hangar_fps_boost",
+        "name": "Облегчённый ангар для высокого FPS",
+        "filename": "aslain.hangar_boost.wotmod",
+        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/aslain.hangar_boost.wotmod",
+        "sizeMb": 0.4,
+        "author": "Aslain",
+        "desc": "Снижает нагрузку на видеокарту и процессор в ангаре за счёт отключения фоновых анимаций.",
+        "img": "https://placehold.co/600x340/0a101e/f59e0b?text=Hangar+FPS+Boost",
         "checked": false
       }
     ]
