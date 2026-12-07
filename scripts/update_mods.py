@@ -2,138 +2,281 @@ import json
 import os
 import re
 import subprocess
+import tempfile
+import urllib.parse
 import urllib.request
+from collections import OrderedDict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCES_FILE = ROOT / "scripts" / "sources.json"
-CATALOG_FILE = ROOT / "catalog.json"
-TMP_DIR = ROOT / "tmp_downloads"
-REPO = os.environ["GITHUB_REPOSITORY"]
+SOURCES_PATH = ROOT / "scripts" / "sources.json"
+CATALOG_PATH = ROOT / "catalog.json"
+REPO = os.environ.get("GITHUB_REPOSITORY", "j7701404-ops/ghost-wot-modpack")
+TOKEN = os.environ.get("GITHUB_TOKEN", "")
+USER_AGENT = "Ghost-WoT-Modpack-Updater/2.1"
+
+_github_releases_cache: dict[str, list[dict]] = {}
 
 
-def fetch_json(url: str) -> dict:
-    req = urllib.request.Request(url, headers={"User-Agent": "GhostModpackUpdater/1.0"})
+def http_get_json(url: str, mode: str = "default"):
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    if mode == "github":
+        headers["Accept"] = "application/vnd.github+json"
+        if TOKEN:
+            headers["Authorization"] = f"Bearer {TOKEN}"
+    elif mode == "wgmods":
+        headers["X-Requested-With"] = "XMLHttpRequest"
+        headers["Referer"] = "https://wgmods.net/"
+
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def download_file(url: str, dest: Path) -> None:
-    req = urllib.request.Request(url, headers={"User-Agent": "GhostModpackUpdater/1.0"})
+def download_file(url: str, dest: Path, referer: str = "") -> None:
+    headers = {"User-Agent": USER_AGENT}
+    if referer:
+        headers["Referer"] = referer
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=90) as resp, open(dest, "wb") as f:
-        f.write(resp.read())
+        while True:
+            chunk = resp.read(65536)
+            if not chunk:
+                break
+            f.write(chunk)
 
 
-def resolve_github(mod: dict) -> tuple[str, str] | None:
-    data = fetch_json(f"https://api.github.com/repos/{mod['repo']}/releases/latest")
-    pattern = re.compile(mod["asset_pattern"], re.IGNORECASE)
-    for asset in data.get("assets", []):
-        if pattern.search(asset["name"]):
-            return asset["name"], asset["browser_download_url"]
-    return None
+def sanitize_filename(name: str) -> str:
+    clean = urllib.parse.unquote(name).strip()
+    clean = re.sub(r"[^A-Za-z0-9._-]+", "_", clean)
+    return clean.strip("._") or "mod.wotmod"
 
 
-def resolve_wgmods(mod: dict) -> tuple[str, str] | None:
-    mod_id = int(mod.get("wgmods_id") or 0)
-    if mod_id <= 0:
-        return None
-    data = fetch_json(f"https://wgmods.net/api/mods/{mod_id}/")
-    versions = data.get("versions", [])
-    if not versions:
-        return None
-    latest = versions[0]
-    url = latest.get("download_url")
-    if not url:
-        return None
-    clean_name = url.split("?")[0].split("/")[-1] or f"{mod['id']}.wotmod"
-    return clean_name, url
-
-
-def ensure_release(tag: str) -> None:
-    res = subprocess.run(["gh", "release", "view", tag], capture_output=True)
-    if res.returncode != 0:
+def ensure_release_exists(tag: str) -> None:
+    check = subprocess.run(
+        ["gh", "release", "view", tag, "--repo", REPO],
+        capture_output=True,
+        text=True,
+    )
+    if check.returncode != 0:
         subprocess.run(
             [
                 "gh",
                 "release",
                 "create",
                 tag,
+                "--repo",
+                REPO,
                 "--title",
-                f"GHOST MODPACK {tag}",
+                f"Ghost ModPack ({tag})",
                 "--notes",
-                "Automated mod release",
+                "Автоматически обновляемое хранилище модов для Ghost ModPack.",
             ],
             check=True,
         )
 
 
-def upload_to_release(tag: str, filepath: Path) -> str:
-    subprocess.run(["gh", "release", "upload", tag, str(filepath), "--clobber"], check=True)
-    return f"https://github.com/{REPO}/releases/download/{tag}/{filepath.name}"
+def upload_asset(tag: str, file_path: Path) -> None:
+    subprocess.run(
+        ["gh", "release", "upload", tag, str(file_path), "--repo", REPO, "--clobber"],
+        check=True,
+    )
 
 
-def upsert_catalog(catalog: list, mod: dict, filename: str, url: str, size_mb: float) -> None:
-    cat_name = mod.get("category", "Разное")
-    cat = next((c for c in catalog if c["name"] == cat_name), None)
-    if not cat:
-        cat = {"name": cat_name, "type": "checkbox", "mods": []}
-        catalog.append(cat)
-
-    existing = next((m for m in cat["mods"] if m["id"] == mod["id"]), None)
-    if existing:
-        existing["name"] = mod["name"]
-        existing["filename"] = filename
-        existing["url"] = url
-        existing["sizeMb"] = round(size_mb, 2)
-        existing["author"] = mod.get("author", existing.get("author", "Unknown"))
-    else:
-        cat["mods"].append(
-            {
-                "id": mod["id"],
-                "name": mod["name"],
-                "filename": filename,
-                "url": url,
-                "sizeMb": round(size_mb, 2),
-                "author": mod.get("author", "Unknown"),
-                "desc": mod.get("desc", f"{mod['name']} — {mod.get('author', '')}"),
-                "img": mod.get(
-                    "img",
-                    f"https://placehold.co/600x340/0a101e/00f0ff?text={urllib.parse.quote(mod['id'])}",
-                ),
-                "checked": bool(mod.get("checked", False)),
-            }
+def get_github_releases(repo: str) -> list[dict]:
+    if repo not in _github_releases_cache:
+        data = http_get_json(
+            f"https://api.github.com/repos/{repo}/releases?per_page=100",
+            mode="github",
         )
+        _github_releases_cache[repo] = data if isinstance(data, list) else []
+    return _github_releases_cache[repo]
+
+
+def fetch_github_asset(
+    repo: str, pattern: str, repo_path: str = ""
+) -> tuple[str, str, int] | None:
+    regex = re.compile(pattern, re.IGNORECASE)
+
+    # 1. Ищем по всем последним релизам (поддерживает монорепозитории и pre-release)
+    for rel in get_github_releases(repo):
+        if rel.get("draft"):
+            continue
+        for asset in rel.get("assets", []):
+            name = asset.get("name", "")
+            if regex.search(name):
+                return name, asset["browser_download_url"], int(asset.get("size", 0))
+
+    # 2. Резерв: если автор хранит архив прямо в папке репозитория
+    if repo_path:
+        clean_path = repo_path.strip("/")
+        items = http_get_json(
+            f"https://api.github.com/repos/{repo}/contents/{clean_path}",
+            mode="github",
+        )
+        if isinstance(items, list):
+            for entry in items:
+                name = entry.get("name", "")
+                dl = entry.get("download_url") or ""
+                if dl and regex.search(name):
+                    return name, dl, int(entry.get("size", 0))
+
+    return None
+
+
+def resolve_wgmods_id(query: str) -> int:
+    q = urllib.parse.quote(query)
+    data = http_get_json(f"https://wgmods.net/api/mods/?search={q}", mode="wgmods")
+    results = data.get("results") if isinstance(data, dict) else []
+    if results and isinstance(results[0], dict) and results[0].get("id"):
+        return int(results[0]["id"])
+    return 0
+
+
+def fetch_wgmods_asset(wgmods_id: int) -> tuple[str, str, int] | None:
+    data = http_get_json(f"https://wgmods.net/api/mods/{wgmods_id}/", mode="wgmods")
+    if not isinstance(data, dict):
+        return None
+
+    versions = data.get("versions") or []
+    latest = versions[0] if versions else data.get("latest_version")
+    if not isinstance(latest, dict):
+        return None
+
+    dl_url = latest.get("download_url") or latest.get("file") or ""
+    if not dl_url:
+        return None
+    dl_url = urllib.parse.urljoin("https://wgmods.net/", dl_url)
+
+    parsed_path = urllib.parse.urlparse(dl_url).path
+    filename = Path(parsed_path).name or f"wgmod_{wgmods_id}.wotmod"
+    size_bytes = int(latest.get("file_size") or latest.get("size") or 0)
+    return filename, dl_url, size_bytes
 
 
 def main() -> None:
-    TMP_DIR.mkdir(exist_ok=True)
-    sources = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
-    tag = sources["release_tag"]
-    catalog = json.loads(CATALOG_FILE.read_text(encoding="utf-8")) if CATALOG_FILE.exists() else []
+    if not SOURCES_PATH.exists():
+        raise FileNotFoundError(f"Не найден файл {SOURCES_PATH}")
 
-    ensure_release(tag)
+    config = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
+    tag = config.get("release_tag", "latest-mods")
+    mods_list = config.get("mods", [])
 
-    for mod in sources["mods"]:
+    old_meta = {}
+    if CATALOG_PATH.exists():
         try:
-            src = mod.get("source", "wgmods")
-            resolved = resolve_github(mod) if src == "github" else resolve_wgmods(mod)
-            if not resolved:
-                print(f"[SKIP] {mod['id']} (source={src})")
-                continue
+            old_catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+            for cat in old_catalog:
+                for m in cat.get("mods", []):
+                    old_meta[m.get("id")] = m
+        except Exception:
+            pass
 
-            filename, dl_url = resolved
-            local_file = TMP_DIR / filename
-            print(f"[DL] {mod['id']} -> {filename}")
-            download_file(dl_url, local_file)
+    ensure_release_exists(tag)
+    own_release = http_get_json(
+        f"https://api.github.com/repos/{REPO}/releases/tags/{tag}",
+        mode="github",
+    )
+    own_assets = {a["name"]: a for a in own_release.get("assets", [])}
 
-            size_mb = max(0.1, local_file.stat().st_size / (1024 * 1024))
-            hosted_url = upload_to_release(tag, local_file)
-            upsert_catalog(catalog, mod, filename, hosted_url, size_mb)
-            print(f"[OK] {mod['id']} ({size_mb:.2f} MB)")
-        except Exception as e:
-            print(f"[ERR] {mod['id']}: {e}")
+    categories: OrderedDict[str, list[dict]] = OrderedDict()
+    ok_count = 0
+    failed_ids: list[str] = []
 
-    CATALOG_FILE.write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+
+        for item in mods_list:
+            mod_id = item["id"]
+            source = item.get("source", "")
+            prev = old_meta.get(mod_id, {})
+
+            filename = prev.get("filename", "")
+            url = prev.get("url", "")
+            size_mb = prev.get("sizeMb", 0.1)
+
+            fetched = None
+            try:
+                if source == "github":
+                    repo = item.get("repo", "")
+                    pattern = item.get("asset_pattern", r"\.(wotmod|zip)$")
+                    repo_path = item.get("repo_path", "")
+                    if repo:
+                        fetched = fetch_github_asset(repo, pattern, repo_path)
+                elif source == "wgmods":
+                    wg_id = int(item.get("wgmods_id") or 0)
+                    if wg_id == 0 and item.get("wgmods_query"):
+                        wg_id = resolve_wgmods_id(item["wgmods_query"])
+                    if wg_id > 0:
+                        fetched = fetch_wgmods_asset(wg_id)
+            except Exception as exc:
+                print(f"[WARN] {mod_id}: ошибка проверки ({exc})")
+
+            if fetched:
+                raw_name, dl_url, remote_size = fetched
+                safe_name = sanitize_filename(raw_name)
+                existing = own_assets.get(safe_name)
+                need_upload = (existing is None) or (
+                    remote_size > 0 and existing.get("size") != remote_size
+                )
+
+                try:
+                    if need_upload:
+                        local_file = tmp_dir / safe_name
+                        print(f"[UPDATE] {mod_id} -> {safe_name}")
+                        referer = "https://wgmods.net/" if source == "wgmods" else ""
+                        download_file(dl_url, local_file, referer=referer)
+                        actual_size = local_file.stat().st_size
+                        upload_asset(tag, local_file)
+                        own_assets[safe_name] = {"name": safe_name, "size": actual_size}
+                        remote_size = actual_size
+                    else:
+                        remote_size = int(existing.get("size", remote_size))
+
+                    filename = safe_name
+                    encoded_name = urllib.parse.quote(safe_name)
+                    url = f"https://github.com/{REPO}/releases/download/{tag}/{encoded_name}"
+                    size_mb = max(round(remote_size / (1024 * 1024), 1), 0.1)
+                    ok_count += 1
+                except Exception as exc:
+                    print(f"[ERROR] {mod_id}: не удалось скачать/загрузить ({exc})")
+                    failed_ids.append(mod_id)
+            elif filename and filename in own_assets:
+                a = own_assets[filename]
+                encoded_name = urllib.parse.quote(filename)
+                url = f"https://github.com/{REPO}/releases/download/{tag}/{encoded_name}"
+                size_mb = max(round(a.get("size", 0) / (1024 * 1024), 1), 0.1)
+                ok_count += 1
+            else:
+                failed_ids.append(mod_id)
+
+            cat_name = item.get("category", "Прочее")
+            categories.setdefault(cat_name, []).append(
+                {
+                    "id": mod_id,
+                    "name": item["name"],
+                    "filename": filename,
+                    "url": url,
+                    "sizeMb": size_mb,
+                    "author": item.get("author", "Ghost ModPack"),
+                    "desc": item.get("desc") or prev.get("desc", ""),
+                    "img": item.get("img") or prev.get("img", ""),
+                    "checked": bool(item.get("checked", False)),
+                }
+            )
+
+    new_catalog = [
+        {"name": cat_name, "type": "checkbox", "mods": mods}
+        for cat_name, mods in categories.items()
+    ]
+
+    CATALOG_PATH.write_text(
+        json.dumps(new_catalog, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"[DONE] catalog.json собран: успешно {ok_count}/{len(mods_list)}.")
+    if failed_ids:
+        print("[NEEDS ATTENTION] Не удалось получить автоматически: " + ", ".join(failed_ids))
 
 
 if __name__ == "__main__":
