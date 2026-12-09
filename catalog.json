@@ -1,505 +1,609 @@
 [
   {
-    "name": "Боевой интерфейс и тактика",
+    "name": "Библиотеки и ядро",
     "type": "checkbox",
     "mods": [
       {
-        "id": "sixth_sense_duration",
-        "name": "Точная продолжительность шестого чувства",
-        "filename": "gravity.sixth_sense_by_mode.2.4.2.1.1.0.3.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/gravity.sixth_sense_by_mode.2.4.2.1.1.0.3.wotmod",
-        "sizeMb": 0.1,
-        "author": "Gravity_Assist",
-        "desc": "Подстраивает длительность лампы «Шестое чувство» под режим боя (например, стандартные секунды в рандоме и короткий таймер в Натиске).",
-        "img": "https://placehold.co/600x340/0a101e/00f0ff?text=Sixth+Sense+Duration",
-        "checked": true
-      },
-      {
-        "id": "yaya_minimaps",
-        "name": "Тактические миникарты (YaYa)",
-        "filename": "YaYa_tactical_minimaps2421.zip",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/YaYa_tactical_minimaps2421.zip",
-        "sizeMb": 43.8,
-        "author": "YaYa",
-        "desc": "Тактические миникарты с отмеченными позициями, направлениями разъездов и прострелами для карт World of Tanks.",
-        "img": "https://placehold.co/600x340/0a101e/a855f7?text=Tactical+Minimaps",
-        "checked": true
-      },
-      {
-        "id": "battle_hits",
-        "name": "Battle Hits (История попаданий)",
-        "filename": "me.poliroid.battlehits.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/me.poliroid.battlehits.wotmod",
-        "sizeMb": 0.4,
-        "author": "Poliroid",
-        "desc": "Позволяет прямо в ангаре посмотреть траектории и точки пробитий/непробитий по вашему танку и от вашего орудия.",
-        "img": "https://placehold.co/600x340/0a101e/2dd4bf?text=Battle+Hits",
-        "checked": true
-      },
-      {
-        "id": "outlining_colors",
-        "name": "Цвет контура танков (Outlining Colors)",
-        "filename": "me.kurzdor.outliningcolors.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/me.kurzdor.outliningcolors.wotmod",
-        "sizeMb": 0.2,
-        "author": "Kurzdor",
-        "desc": "Гибкая настройка цветов подсветки контура союзников, противников, оглушённых целей и моделей в прицеле.",
-        "img": "https://placehold.co/600x340/0a101e/38bdf8?text=Outlining+Colors",
-        "checked": false
-      },
-      {
-        "id": "advanced_consumables",
-        "name": "Расширенная панель снаряжения",
-        "filename": "me.kurzdor.advancedconsumablespanel.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/me.kurzdor.advancedconsumablespanel.wotmod",
-        "sizeMb": 0.3,
-        "author": "Kurzdor",
-        "desc": "Добавляет наглядные индикаторы перезарядки и состояния модулей/снаряжения прямо на боевой панели.",
-        "img": "https://placehold.co/600x340/0a101e/00f0ff?text=Consumables+Panel",
-        "checked": false
-      },
-      {
-        "id": "permanently_destroyed",
-        "name": "Отображение уничтоженной техники",
-        "filename": "me.kurzdor.permanentlydestroyed.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/me.kurzdor.permanentlydestroyed.wotmod",
-        "sizeMb": 0.2,
-        "author": "Kurzdor",
-        "desc": "Улучшает отображение маркеров и статусов уничтоженных машин в бою и на панели счёта.",
-        "img": "https://placehold.co/600x340/0a101e/f43f5e?text=Destroyed+Markers",
-        "checked": false
-      },
-      {
-        "id": "watch_time",
-        "name": "Watch Time (Часы в бою и ангаре)",
-        "filename": "under_pressure.watch.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/under_pressure.watch.wotmod",
-        "sizeMb": 0.2,
-        "author": "Under_Pressure",
-        "desc": "Отображает точное текущее время и длительность боя на боевом экране и в ангаре.",
-        "img": "https://placehold.co/600x340/0a101e/94a3b8?text=Watch+Time",
-        "checked": false
-      },
-      {
-        "id": "main_gun_tracker",
-        "name": "Трекер «Основного калибра» и урона",
-        "filename": "under_pressure.maingun.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/under_pressure.maingun.wotmod",
-        "sizeMb": 0.2,
-        "author": "Under_Pressure",
-        "desc": "Показывает порог урона для получения награды «Основной калибр» и текущий нанесённый урон в реальном времени.",
-        "img": "https://placehold.co/600x340/0a101e/f59e0b?text=Main+Gun+Tracker",
-        "checked": false
-      },
-      {
-        "id": "damage_log_extended",
-        "name": "Расширенный лог нанесённого и полученного урона",
-        "filename": "under_pressure.damagelog.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/under_pressure.damagelog.wotmod",
-        "sizeMb": 0.3,
-        "author": "Under_Pressure",
-        "desc": "Подробная таблица попаданий, пробитий и входящего урона с никами противников и типами снарядов.",
-        "img": "https://placehold.co/600x340/0a101e/2dd4bf?text=Damage+Log",
-        "checked": false
-      },
-      {
-        "id": "spotted_status",
-        "name": "Индикатор засвета противников в ушах команд",
-        "filename": "under_pressure.spotted.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/under_pressure.spotted.wotmod",
-        "sizeMb": 0.2,
-        "author": "Under_Pressure",
-        "desc": "Показывает, светится ли танк противника сейчас, был засвечен ранее или ещё ни разу не попадал в засвет.",
-        "img": "https://placehold.co/600x340/0a101e/f59e0b?text=Spotted+Status",
-        "checked": false
-      }
-    ]
-  },
-  {
-    "name": "Прицелы и стрельба",
-    "type": "checkbox",
-    "mods": [
-      {
-        "id": "penetration_calc",
-        "name": "Калькулятор бронепробития (iNq / Kurzdor)",
-        "filename": "inq.calculator.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/inq.calculator.wotmod",
-        "sizeMb": 0.5,
-        "author": "Kurzdor / iNq",
-        "desc": "Рассчитывает приведённую броню в точке прицеливания с учётом углов наклона и бронепробития текущего снаряда.",
-        "img": "https://placehold.co/600x340/0a101e/00f0ff?text=Penetration+Calculator",
-        "checked": false
-      },
-      {
-        "id": "balcalc_mod",
-        "name": "BalCalcMod (Индикатор шанса пробития)",
-        "filename": "aslain.balcalcmod.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/aslain.balcalcmod.wotmod",
-        "sizeMb": 0.4,
-        "author": "Aslain",
-        "desc": "Цветовая и цифровая подсказка по пробитию цели прямо возле прицела для быстрой оценки шанса пробить.",
-        "img": "https://placehold.co/600x340/0a101e/2dd4bf?text=BalCalcMod",
-        "checked": false
-      },
-      {
-        "id": "dispersion_reticle",
-        "name": "Dispersion Reticle (Круг разброса)",
-        "filename": "pruszko.dispersion_reticle.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/pruszko.dispersion_reticle.wotmod",
-        "sizeMb": 0.3,
-        "author": "Pruszko",
-        "desc": "Улучшает читаемость сведения и круга разброса орудия при активном прицеливании и движении.",
-        "img": "https://placehold.co/600x340/0a101e/a855f7?text=Dispersion+Reticle",
-        "checked": false
-      },
-      {
-        "id": "responsive_reticle",
-        "name": "Responsive Reticle (Отзывчивый прицел)",
-        "filename": "pruszko.responsive_reticle.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/pruszko.responsive_reticle.wotmod",
-        "sizeMb": 0.3,
-        "author": "Pruszko",
-        "desc": "Плавный и информативный прицел с быстрым откликом и читаемыми индикаторами перезарядки.",
-        "img": "https://placehold.co/600x340/0a101e/38bdf8?text=Responsive+Reticle",
-        "checked": false
-      },
-      {
-        "id": "distance_marker",
-        "name": "Distance Marker (Дистанция до цели)",
-        "filename": "pruszko.distance_marker.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/pruszko.distance_marker.wotmod",
-        "sizeMb": 0.2,
-        "author": "Pruszko",
-        "desc": "Выводит точную дистанцию в метрах до объекта или танка под прицелом.",
-        "img": "https://placehold.co/600x340/0a101e/00f0ff?text=Distance+Marker",
-        "checked": false
-      },
-      {
-        "id": "reload_timer_target",
-        "name": "Таймер перезарядки цели в прицеле",
-        "filename": "aslain.target_reload.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/aslain.target_reload.wotmod",
-        "sizeMb": 0.3,
-        "author": "Aslain",
-        "desc": "Отображает примерное время перезарядки танка противника после произведённого им выстрела.",
-        "img": "https://placehold.co/600x340/0a101e/f43f5e?text=Target+Reload",
-        "checked": false
-      },
-      {
-        "id": "server_crosshair",
-        "name": "Серверный прицел без задержек",
-        "filename": "me.poliroid.servercrosshair.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/me.poliroid.servercrosshair.wotmod",
-        "sizeMb": 0.2,
-        "author": "Poliroid",
-        "desc": "Позволяет видеть реальное положение ствола и сведения на сервере для точной стрельбы на больших дистанциях.",
-        "img": "https://placehold.co/600x340/0a101e/a855f7?text=Server+Crosshair",
-        "checked": false
-      }
-    ]
-  },
-  {
-    "name": "Камера и зум (взаимоисключающий выбор)",
-    "type": "radio",
-    "groupName": "camera_zoom_group",
-    "mods": [
-      {
-        "id": "cam_none",
-        "name": "Без изменений камеры (стандартный клиент)",
-        "filename": "none.wotmod",
+        "id": "openwg_common",
+        "name": "OpenWG Common (Базовая библиотека)",
+        "filename": "",
         "url": "",
-        "sizeMb": 0.0,
-        "author": "Wargaming",
-        "desc": "Оставляет стандартную камеру и кратность зума клиента World of Tanks без правок.",
-        "img": "https://placehold.co/600x340/0a101e/64748b?text=Default+Camera",
+        "sizeMb": 0.1,
+        "author": "OpenWG",
+        "desc": "",
+        "img": "",
         "checked": true
       },
       {
-        "id": "pmod_zoom",
-        "name": "PMOD — расширенный зум и отдаление камеры",
-        "filename": "me.poliroid.pmod.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/me.poliroid.pmod.wotmod",
-        "sizeMb": 2.6,
-        "author": "Poliroid",
-        "desc": "Добавляет ступенчатый снайперский зум, отключение тряски при выстреле и расширенное отдаление камеры в бою.",
-        "img": "https://placehold.co/600x340/0a101e/00f0ff?text=PMOD+Camera+Zoom",
-        "checked": false
+        "id": "openwg_gameface",
+        "name": "OpenWG Gameface",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "OpenWG",
+        "desc": "",
+        "img": "",
+        "checked": true
       },
       {
-        "id": "safe_shot_zoom",
-        "name": "SafeShot + плавный зум (OldSkool)",
-        "filename": "oldskool.safeshot.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/oldskool.safeshot.wotmod",
-        "sizeMb": 0.3,
+        "id": "openwg_fix_results_cache",
+        "name": "Fix: Battle Results Cache",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "OpenWG",
+        "desc": "",
+        "img": "",
+        "checked": true
+      },
+      {
+        "id": "openwg_fix_results_replays",
+        "name": "Fix: Battle Results Replays",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "OpenWG",
+        "desc": "",
+        "img": "",
+        "checked": true
+      },
+      {
+        "id": "oldskool_modscore",
+        "name": "OldSkool ModsCore",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
         "author": "OldSkool",
-        "desc": "Защищает от случайного выстрела по союзникам или трупам и добавляет плавное приближение/отдаление.",
-        "img": "https://placehold.co/600x340/0a101e/2dd4bf?text=SafeShot+Zoom",
+        "desc": "",
+        "img": "",
         "checked": false
       }
     ]
   },
   {
-    "name": "Миникарта и обзор",
+    "name": "Боевые моды",
     "type": "checkbox",
     "mods": [
       {
-        "id": "minimap_circles",
-        "name": "Круги обзора, дальности стрельбы и рентгена",
-        "filename": "me.kurzdor.minimapcircles.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/me.kurzdor.minimapcircles.wotmod",
-        "sizeMb": 0.2,
-        "author": "Kurzdor",
-        "desc": "Отображает на миникарте текущий обзор танка, максимальный круг засвета (445 м) и дистанцию отрисовки.",
-        "img": "https://placehold.co/600x340/0a101e/00f0ff?text=Minimap+Circles",
-        "checked": false
-      },
-      {
-        "id": "minimap_lasers",
-        "name": "Направление стволов и лучи обзора на миникарте",
-        "filename": "me.kurzdor.minimaplasers.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/me.kurzdor.minimaplasers.wotmod",
-        "sizeMb": 0.2,
-        "author": "Kurzdor",
-        "desc": "Показывает направление взгляда/орудия союзников и последнего засвета противников прямо на миникарте.",
-        "img": "https://placehold.co/600x340/0a101e/a855f7?text=Minimap+Lasers",
-        "checked": false
-      },
-      {
-        "id": "last_known_pos",
-        "name": "Последняя известная позиция врагов",
-        "filename": "aslain.last_known_pos.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/aslain.last_known_pos.wotmod",
-        "sizeMb": 0.2,
-        "author": "Aslain",
-        "desc": "Сохраняет на миникарте иконку и модель танка противника в месте последнего засвета.",
-        "img": "https://placehold.co/600x340/0a101e/38bdf8?text=Last+Known+Pos",
-        "checked": false
-      }
-    ]
-  },
-  {
-    "name": "Ангар, статистика и удобство",
-    "type": "checkbox",
-    "mods": [
-      {
-        "id": "tomatogg_stats",
-        "name": "Tomato.gg Статистика в ангаре",
-        "filename": "me.poliroid.tomatogg.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/me.poliroid.tomatogg.wotmod",
-        "sizeMb": 0.8,
+        "id": "poliroid_battlehits",
+        "name": "Battle Hits (История попаданий)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
         "author": "Poliroid",
-        "desc": "Интеграция статистики и данных Tomato.gg прямо в интерфейсе ангара и послебоевых экранах.",
-        "img": "https://placehold.co/600x340/0a101e/2dd4bf?text=Tomato.gg+Stats",
-        "checked": false
+        "desc": "",
+        "img": "",
+        "checked": true
       },
       {
-        "id": "replays_manager",
-        "name": "Replays Manager (Менеджер реплеев)",
-        "filename": "me.poliroid.replaysmanager.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/me.poliroid.replaysmanager.wotmod",
-        "sizeMb": 0.5,
+        "id": "poliroid_pmod",
+        "name": "PMOD (Камера, зум, статистика)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
         "author": "Poliroid",
-        "desc": "Удобный просмотр, сортировка и запуск сохранённых боевых реплеев прямо из ангара.",
-        "img": "https://placehold.co/600x340/0a101e/a855f7?text=Replays+Manager",
-        "checked": false
+        "desc": "",
+        "img": "",
+        "checked": true
       },
       {
-        "id": "scheduled_reserves",
-        "name": "Автоактивация личных резервов",
-        "filename": "gravity.scheduled_personal_reserves.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/gravity.scheduled_personal_reserves.wotmod",
-        "sizeMb": 0.2,
-        "author": "Gravity_Assist",
-        "desc": "Автоматически включает личные резервы на опыт и кредиты по заданному расписанию или при входе в игру.",
-        "img": "https://placehold.co/600x340/0a101e/f59e0b?text=Auto+Reserves",
-        "checked": false
-      },
-      {
-        "id": "crew_book_autoclaim",
-        "name": "Crew Book Auto Claim",
-        "filename": "gravity.crew_book_auto_claim.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/gravity.crew_book_auto_claim.wotmod",
-        "sizeMb": 0.2,
-        "author": "Gravity_Assist",
-        "desc": "Ускоряет и автоматизирует получение учебных материалов и наград для экипажа.",
-        "img": "https://placehold.co/600x340/0a101e/38bdf8?text=Crew+Book+Auto+Claim",
-        "checked": false
-      },
-      {
-        "id": "elite_circuit_autoclaim",
-        "name": "Elite Circuit Auto Claim",
-        "filename": "gravity.elite_circuit_autoclaim.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/gravity.elite_circuit_autoclaim.wotmod",
-        "sizeMb": 0.2,
-        "author": "Gravity_Assist",
-        "desc": "Помогает быстрее забирать награды элитного прогресса без лишних кликов в ангаре.",
-        "img": "https://placehold.co/600x340/0a101e/00f0ff?text=Elite+Circuit",
-        "checked": false
-      },
-      {
-        "id": "camo_selector",
-        "name": "Camo Selector (Выбор камуфляжа)",
-        "filename": "gravity.camo_selector.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/gravity.camo_selector.wotmod",
-        "sizeMb": 0.3,
-        "author": "Gravity_Assist",
-        "desc": "Упрощает подбор и применение стилей и камуфляжей для техники в ангаре.",
-        "img": "https://placehold.co/600x340/0a101e/2dd4bf?text=Camo+Selector",
-        "checked": false
-      },
-      {
-        "id": "unanonymizer",
-        "name": "Battle Result Unanonymizer",
-        "filename": "gravity.unanonymizer.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/gravity.unanonymizer.wotmod",
-        "sizeMb": 0.2,
-        "author": "Gravity_Assist",
-        "desc": "Отображает реальные ники игроков в послебоевой статистике, если игрок использовал анонимайзер.",
-        "img": "https://placehold.co/600x340/0a101e/a855f7?text=Unanonymizer",
-        "checked": false
-      },
-      {
-        "id": "invite_blocker",
-        "name": "Invite Blocker (Антиспам приглашений)",
-        "filename": "oldskool.invite_blocker.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/oldskool.invite_blocker.wotmod",
-        "sizeMb": 0.2,
-        "author": "OldSkool",
-        "desc": "Блокирует надоедливые приглашения во взводы, тренинги и кланы от случайных игроков в ангаре.",
-        "img": "https://placehold.co/600x340/0a101e/f43f5e?text=Invite+Blocker",
-        "checked": false
-      },
-      {
-        "id": "depot_cleaner",
-        "name": "Depot Cleaner (Помощник очистки склада)",
-        "filename": "aslain.depotcleaner.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/aslain.depotcleaner.wotmod",
-        "sizeMb": 0.3,
-        "author": "Aslain",
-        "desc": "Помогает быстрее разбирать ненужные модули, снаряжение и хлам на складе.",
-        "img": "https://placehold.co/600x340/0a101e/94a3b8?text=Depot+Cleaner",
-        "checked": false
-      },
-      {
-        "id": "custom_ui_scale",
-        "name": "Custom UI Scale (Масштаб интерфейса)",
-        "filename": "aslain.customuiscale.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/aslain.customuiscale.wotmod",
-        "sizeMb": 0.2,
-        "author": "Aslain",
-        "desc": "Позволяет точно настроить масштаб элементов интерфейса под разрешение вашего монитора.",
-        "img": "https://placehold.co/600x340/0a101e/38bdf8?text=Custom+UI+Scale",
-        "checked": false
-      },
-      {
-        "id": "auto_equip_demount",
-        "name": "Быстрая переброска оборудования и экипажа",
-        "filename": "gravity.auto_equip_helper.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/gravity.auto_equip_helper.wotmod",
-        "sizeMb": 0.3,
-        "author": "Gravity_Assist",
-        "desc": "Ускоряет пересадку экипажа и перестановку съёмного оборудования между танками в ангаре.",
-        "img": "https://placehold.co/600x340/0a101e/00f0ff?text=Crew+And+Equip",
-        "checked": false
-      },
-      {
-        "id": "session_stats_plus",
-        "name": "Сессионная статистика за игровую сессию",
-        "filename": "under_pressure.session_stats.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/under_pressure.session_stats.wotmod",
-        "sizeMb": 0.4,
-        "author": "Under_Pressure",
-        "desc": "Наглядный счётчик боёв, процента побед, среднего урона и чистого дохода кредитов за текущую сессию.",
-        "img": "https://placehold.co/600x340/0a101e/2dd4bf?text=Session+Stats",
-        "checked": false
-      }
-    ]
-  },
-  {
-    "name": "Звуки и озвучка",
-    "type": "checkbox",
-    "mods": [
-      {
-        "id": "gun_sounds_pack",
-        "name": "Улучшенные звуки орудий и выстрелов",
-        "filename": "aslain.gun_sounds.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/aslain.gun_sounds.wotmod",
-        "sizeMb": 14.5,
-        "author": "Aslain",
-        "desc": "Более глубокое и выразительное звучание выстрелов, калибров и рикошетов в бою.",
-        "img": "https://placehold.co/600x340/0a101e/a855f7?text=Gun+Sounds",
-        "checked": false
-      },
-      {
-        "id": "sixth_sense_sound",
-        "name": "Кастомный звуковой сигнал шестого чувства",
-        "filename": "gravity.sixth_sense_sound.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/gravity.sixth_sense_sound.wotmod",
-        "sizeMb": 1.2,
-        "author": "Gravity_Assist",
-        "desc": "Заменяет стандартный звук срабатывания лампы засвета на более заметный сигнал.",
-        "img": "https://placehold.co/600x340/0a101e/00f0ff?text=Sixth+Sense+Sound",
-        "checked": false
-      },
-      {
-        "id": "crew_voice_pack",
-        "name": "Тактическая озвучка экипажа",
-        "filename": "oldskool.tactical_voice.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/oldskool.tactical_voice.wotmod",
-        "sizeMb": 18.0,
-        "author": "OldSkool",
-        "desc": "Чёткие голосовые оповещения о засвете, критах, перезарядке и состоянии танка.",
-        "img": "https://placehold.co/600x340/0a101e/38bdf8?text=Tactical+Voice",
-        "checked": false
-      }
-    ]
-  },
-  {
-    "name": "Производительность и визуал",
-    "type": "checkbox",
-    "mods": [
-      {
-        "id": "effect_control",
-        "name": "Effect Control (Управление эффектами и FPS)",
-        "filename": "gravity.effect_control.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/gravity.effect_control.wotmod",
-        "sizeMb": 0.3,
-        "author": "Gravity_Assist",
-        "desc": "Позволяет отключать или ослаблять тяжёлые визуальные эффекты в бою для повышения стабильного FPS.",
-        "img": "https://placehold.co/600x340/0a101e/00f0ff?text=Effect+Control+FPS",
-        "checked": false
-      },
-      {
-        "id": "battle_weather",
-        "name": "Environments / Weather (Погода и освещение)",
-        "filename": "inq.weather.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/inq.weather.wotmod",
-        "sizeMb": 0.6,
-        "author": "iNq",
-        "desc": "Меняет погодные условия и освещение на картах в бою для более комфортной видимости.",
-        "img": "https://placehold.co/600x340/0a101e/2dd4bf?text=Battle+Weather",
-        "checked": false
-      },
-      {
-        "id": "elite_levels_remover",
-        "name": "Скрыть значки элитных уровней",
-        "filename": "me.kurzdor.elitelevelsremover.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/me.kurzdor.elitelevelsremover.wotmod",
+        "id": "kurzdor_outliningcolors",
+        "name": "Цвет контура танков (Outlining Colors)",
+        "filename": "",
+        "url": "",
         "sizeMb": 0.1,
         "author": "Kurzdor",
-        "desc": "Убирает лишние значки элитных уровней в ангаре, делая интерфейс чище.",
-        "img": "https://placehold.co/600x340/0a101e/94a3b8?text=Clean+UI",
+        "desc": "",
+        "img": "",
+        "checked": true
+      },
+      {
+        "id": "kurzdor_advancedconsumables",
+        "name": "Расширенная панель снаряжения",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Kurzdor",
+        "desc": "",
+        "img": "",
         "checked": false
       },
       {
-        "id": "hangar_fps_boost",
-        "name": "Облегчённый ангар для высокого FPS",
-        "filename": "aslain.hangar_boost.wotmod",
-        "url": "https://github.com/j7701404-ops/ghost-wot-modpack/releases/download/v2.4.2.1/aslain.hangar_boost.wotmod",
-        "sizeMb": 0.4,
+        "id": "kurzdor_advancedefficiency",
+        "name": "Расширенная личная эффективность",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Kurzdor",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "kurzdor_battleequipment",
+        "name": "Оборудование в бою",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Kurzdor",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "kurzdor_permanentlydestroyed",
+        "name": "Отображение уничтоженной техники",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Kurzdor",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "inq_finalshot",
+        "name": "Decisive Shot (Решающий выстрел)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "iNq",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "under_pressure_watch",
+        "name": "Watch Time (Часы в бою и ангаре)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Under_Pressure",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "under_pressure_maingun",
+        "name": "High Caliber / Main Gun Tracker",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Under_Pressure",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "pruszko_distance_marker",
+        "name": "Distance Marker (Маркер дистанции)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Pruszko",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "champi_artyreadywarning",
+        "name": "Arty Ready Warning",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "CHAMPi",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "champi_artyimpactradius",
+        "name": "Arty Splash / Impact Radius",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "CHAMPi",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "champi_steelhunterhelper",
+        "name": "Steel Hunter Helper (Стальной охотник)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "CHAMPi",
+        "desc": "",
+        "img": "",
+        "checked": false
+      }
+    ]
+  },
+  {
+    "name": "Гаражные моды",
+    "type": "checkbox",
+    "mods": [
+      {
+        "id": "poliroid_replaysmanager",
+        "name": "Replays Manager (Менеджер реплеев)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Poliroid",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "poliroid_tomatogg",
+        "name": "Tomato.gg Статистика",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Poliroid",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "kurzdor_elitelevelsremover",
+        "name": "Скрыть элитные уровни",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Kurzdor",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "gravity_camo_selector",
+        "name": "Camo Selector (Выбор камуфляжа)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Gravity_Assist",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "gravity_unanonymizer",
+        "name": "Battle Result Unanonymizer",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Gravity_Assist",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "gravity_battle_timeline_results",
+        "name": "Battle Timeline Results",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Gravity_Assist",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "gravity_better_vehicle_preview",
+        "name": "Better Vehicle Preview",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Gravity_Assist",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "gravity_crew_book_auto_claim",
+        "name": "Crew Book Auto Claim",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Gravity_Assist",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "gravity_elite_circuit_autoclaim",
+        "name": "Elite Circuit Auto Claim",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Gravity_Assist",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "gravity_exterior_studio",
+        "name": "Exterior Studio",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Gravity_Assist",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "gravity_holiday_ops_helper",
+        "name": "Holiday Ops Helper (Новогоднее наступление)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Gravity_Assist",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "gravity_onslaught_rating_overlay",
+        "name": "Onslaught Rating Overlay (Натиск)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Gravity_Assist",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "gravity_personal_record_customisation",
+        "name": "Personal Record Customisation",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Gravity_Assist",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "gravity_platoon_window",
+        "name": "Platoon Window Opener",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Gravity_Assist",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "gravity_skirmish_tank_sync",
+        "name": "Skirmish Tank Sync",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Gravity_Assist",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "gravity_vehicle_stat_inspector",
+        "name": "Vehicle Stat Inspector",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Gravity_Assist",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "scheduled_personal_reserves",
+        "name": "Scheduled Personal Reserves (Авторезервы)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Gravity_Assist",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "inq_x5",
+        "name": "x5 XP Multiplier Counter",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "iNq",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "inq_under_masters",
+        "name": "Masters (Знаки классности)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "iNq / Under_Pressure",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "under_pressure_calculationelo",
+        "name": "Calculation Elo",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Under_Pressure",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "oldskool_invite_blocker",
+        "name": "Invite Blocker (Блокировка спама приглашений)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "OldSkool",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "pruszko_achievement_notification",
+        "name": "Achievement Notification",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Pruszko",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "aslain_depotcleaner",
+        "name": "Depot Cleaner (Очистка склада)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
         "author": "Aslain",
-        "desc": "Снижает нагрузку на видеокарту и процессор в ангаре за счёт отключения фоновых анимаций.",
-        "img": "https://placehold.co/600x340/0a101e/f59e0b?text=Hangar+FPS+Boost",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "aslain_customuiscale",
+        "name": "Custom UI Scale",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Aslain",
+        "desc": "",
+        "img": "",
+        "checked": false
+      }
+    ]
+  },
+  {
+    "name": "Шестое чувство",
+    "type": "checkbox",
+    "mods": [
+      {
+        "id": "gravity_sixth_sense_by_mode",
+        "name": "Продолжительность шестого чувства по режимам",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Gravity_Assist",
+        "desc": "",
+        "img": "",
+        "checked": true
+      }
+    ]
+  },
+  {
+    "name": "Производительность",
+    "type": "checkbox",
+    "mods": [
+      {
+        "id": "gravity_effect_control",
+        "name": "Effect Control (Управление эффектами)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Gravity_Assist",
+        "desc": "",
+        "img": "",
+        "checked": false
+      }
+    ]
+  },
+  {
+    "name": "К прицелу",
+    "type": "checkbox",
+    "mods": [
+      {
+        "id": "inq_calculator",
+        "name": "Armor Penetration Calculator (Калькулятор пробития)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Kurzdor / iNq",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "pruszko_dispersion_reticle",
+        "name": "Dispersion Reticle",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Pruszko",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "pruszko_responsive_reticle",
+        "name": "Responsive Reticle",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Pruszko",
+        "desc": "",
+        "img": "",
+        "checked": false
+      },
+      {
+        "id": "aslain_balcalcmod",
+        "name": "BalCalcMod (Калькулятор бронепробития)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "Aslain",
+        "desc": "",
+        "img": "",
+        "checked": false
+      }
+    ]
+  },
+  {
+    "name": "ХП игроков",
+    "type": "checkbox",
+    "mods": [
+      {
+        "id": "inq_custom_hpbar",
+        "name": "Custom HP Bar (Полоса ХП команд)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "iNq",
+        "desc": "",
+        "img": "",
+        "checked": false
+      }
+    ]
+  },
+  {
+    "name": "Погода",
+    "type": "checkbox",
+    "mods": [
+      {
+        "id": "inq_weather",
+        "name": "Environments / Weather (Погода в бою)",
+        "filename": "",
+        "url": "",
+        "sizeMb": 0.1,
+        "author": "iNq",
+        "desc": "",
+        "img": "",
         "checked": false
       }
     ]
